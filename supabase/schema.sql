@@ -24,14 +24,14 @@ create policy "Users create own profile" on public.profiles for insert to authen
 -- Prevent clients from changing their own role. Service-role SQL/admin changes can still promote the owner.
 create or replace function public.prevent_profile_role_change()
 returns trigger language plpgsql security definer set search_path = public
-as $
+as $$
 begin
  if auth.uid() is not null and new.role is distinct from old.role then
    raise exception 'Profile role cannot be changed by the account owner';
  end if;
  return new;
 end;
-$;
+$$;
 drop trigger if exists protect_profile_role on public.profiles;
 create trigger protect_profile_role before update on public.profiles
 for each row execute function public.prevent_profile_role_change();
