@@ -1,1 +1,62 @@
-
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131b"><meta name="description" content="EGG — مساحة اجتماعية بسيطة للتواصل">
+<link rel="manifest" href="manifest.webmanifest"><title>EGG — تواصل ببساطة</title>
+<style>
+:root{color-scheme:dark;--bg:#10131b;--panel:#191e29;--panel2:#202735;--line:#30394a;--text:#f5f6fa;--muted:#9da8ba;--yellow:#ffd44d;--orange:#ff9f43;--red:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:12px 16px;font-weight:700;background:var(--yellow);color:#171717}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#4a2430;color:#ffdce2}.wrap{max-width:760px;margin:auto;padding:16px 14px 90px}.top{display:flex;align-items:center;justify-content:space-between;padding:12px 0 20px}.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:900;letter-spacing:1px}.egg{width:42px;height:42px;border-radius:55% 45% 50% 50%;background:#fff;display:grid;place-items:center;transform:rotate(-8deg);box-shadow:0 0 0 2px #fff2}.yolk{width:19px;height:19px;border-radius:50%;background:var(--yellow);box-shadow:0 1px 4px #d99b00}.tag{font-size:12px;color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px;margin:13px 0}.hero{text-align:center;padding:24px 18px}.hero .egg{margin:0 auto 12px;width:64px;height:64px}.hero .yolk{width:28px;height:28px}.hero h1{margin:8px 0;font-size:26px}.muted{color:var(--muted)}.field{width:100%;padding:14px 15px;border-radius:12px;border:1px solid var(--line);background:#111722;color:var(--text);margin:7px 0;outline:none}.field:focus{border-color:var(--yellow)}textarea.field{min-height:95px;resize:vertical}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1}.hidden{display:none!important}.posthead{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#343d50;font-weight:800}.postbody{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:15px 0}.postactions{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}.postactions button{padding:8px 12px}.notice{padding:12px;border-radius:12px;background:#222d3d;color:#dce7f8;margin:10px 0;font-size:14px}.error{background:#45232d;color:#ffdbe2}.success{background:#20392e;color:#c7f5d8}.foot{text-align:center;color:var(--muted);font-size:12px;padding:22px}.sectiontitle{font-size:19px;margin:10px 2px}.pill{font-size:11px;border:1px solid var(--line);padding:4px 8px;border-radius:30px;color:var(--muted)}@media(min-width:600px){.wrap{padding-top:24px}.card{padding:20px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><span class="egg"><span class="yolk"></span></span> EGG</div><span class="tag">تواصل ببساطة</span></header>
+<div id="config" class="card">
+<h3>إعداد الاتصال السحابي</h3><p class="muted">لجعل الحسابات والمنشورات تعمل بين الأجهزة، أدخل بيانات مشروع Supabase. لا تضع مفتاح service_role هنا؛ استخدم المفتاح العام anon فقط.</p>
+<input id="sburl" class="field" placeholder="Supabase Project URL" autocomplete="url">
+<input id="sbkey" class="field" placeholder="Supabase anon public key">
+<button id="saveconfig">حفظ الاتصال</button>
+<p class="tag">الإعداد يُحفظ على هذا الجهاز فقط. قاعدة البيانات تُنشأ من ملف supabase/schema.sql في المستودع.</p>
+</div>
+<section id="app" class="hidden">
+<div class="row" style="justify-content:space-between"><div><strong id="welcome">أهلاً بك</strong><div class="tag" id="handle"></div></div><button class="secondary" id="logout">خروج</button></div>
+<div class="tabs"><button id="feedtab">المنشورات</button><button class="secondary" id="profiletab">حسابي</button></div>
+<div id="feedview">
+<div class="card"><h3 style="margin-top:0">اكتب منشوراً</h3><textarea id="posttext" class="field" maxlength="2000" placeholder="ما الذي تريد مشاركته؟"></textarea><div class="row"><span class="tag">حتى 2000 حرف</span><button id="publish">نشر</button></div></div>
+<h2 class="sectiontitle">آخر المنشورات</h2><div id="posts"></div>
+</div>
+<div id="profileview" class="hidden"><div class="card"><h3>ملفي الشخصي</h3><label class="tag">اسم العرض</label><input id="displayname" class="field" maxlength="40"><label class="tag">اسم المستخدم — لا يمكن تكراره</label><input id="username" class="field" maxlength="24"><button id="saveprofile">حفظ الملف الشخصي</button><div id="profilemsg"></div></div><div id="adminbox" class="card hidden"><h3>لوحة المالك</h3><p class="muted">ستظهر أدوات الإدارة هنا بعد تعيين حسابك كمالك من قاعدة البيانات. لا يمكن لأي مستخدم منح نفسه هذه الصلاحية.</p><span class="pill">مالك EGG</span></div></div>
+</section>
+<div id="auth" class="hidden">
+<div class="card hero"><div class="egg"><div class="yolk"></div></div><h1>مرحباً في EGG</h1><p class="muted">مجتمعك، بطريقتك.</p></div>
+<div class="card"><div class="tabs"><button id="signinTab">تسجيل الدخول</button><button class="secondary" id="signupTab">إنشاء حساب</button></div>
+<input id="email" class="field" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
+<input id="password" class="field" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+<div id="signupFields" class="hidden"><input id="newusername" class="field" placeholder="اسم المستخدم الفريد" maxlength="24"><input id="newdisplay" class="field" placeholder="اسم العرض" maxlength="40"></div>
+<button id="authAction" style="width:100%">دخول</button><div id="authmsg"></div>
+</div></div>
+<div id="message" class="notice hidden"></div>
+</section>
+<footer class="foot">EGG · نسخة أولية متصلة بقاعدة بيانات سحابية عند إكمال الإعداد</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $=id=>document.getElementById(id);let sb=null,user=null,profile=null,mode="signin";
+const msg=(id,t,err=false)=>{const e=$(id);e.textContent=t;e.className="notice"+(err?" error":"");e.classList.remove("hidden")};
+function setMode(m){mode=m;$("signupFields").classList.toggle("hidden",m!=="signup");$("authAction").textContent=m==="signup"?"إنشاء الحساب":"دخول";$("signinTab").classList.toggle("secondary",m!=="signin");$("signupTab").classList.toggle("secondary",m!=="signup")}
+function config(){const u=localStorage.getItem("egg_sb_url"),k=localStorage.getItem("egg_sb_key");if(u&&k){$("sburl").value=u;$("sbkey").value=k;sb=window.supabase.createClient(u,k);$("config").classList.add("hidden");start()}}
+async function start(){const {data:{session}}=await sb.auth.getSession();user=session?.user||null;if(user)await loadProfile();render()}
+function render(){const logged=!!user;$("auth").classList.toggle("hidden",logged);$("app").classList.toggle("hidden",!logged);if(logged){$("welcome").textContent="أهلاً، "+(profile?.display_name||"عضو EGG");$("handle").textContent=profile?.username?"@"+profile.username:"أكمل ملفك الشخصي";$("adminbox").classList.toggle("hidden",profile?.role!=="owner");loadPosts()}}
+async function loadProfile(){const {data,error}=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();if(error){msg("message","تعذر تحميل الملف الشخصي: "+error.message,true);return}profile=data;if(!profile){const base=(user.email||"user").split("@")[0].toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,18)||"user";const {data:d,error:e}=await sb.from("profiles").insert({id:user.id,username:base+"_"+user.id.slice(0,5),display_name:base}).select().single();if(!e)profile=d}}
+async function loadPosts(){const box=$("posts");box.innerHTML='<div class="card muted">جارٍ تحميل المنشورات…</div>';const {data,error}=await sb.from("posts").select("id,body,created_at,author_id,profiles(username,display_name)").order("created_at",{ascending:false}).limit(50);if(error){box.textContent="تعذر تحميل المنشورات: "+error.message;return}box.innerHTML="";if(!data.length){box.innerHTML='<div class="card muted">لا توجد منشورات بعد. كن أول من يشارك!</div>';return}for(const p of data){const el=document.createElement("article");el.className="card";const head=document.createElement("div");head.className="posthead";const av=document.createElement("div");av.className="avatar";av.textContent=(p.profiles?.display_name||"E").slice(0,1);const name=document.createElement("div");name.innerHTML="<strong></strong><div class='tag'></div>";name.children[0].textContent=p.profiles?.display_name||"عضو";name.children[1].textContent="@"+(p.profiles?.username||"member")+" · "+new Date(p.created_at).toLocaleString("ar");head.append(av,name);const body=document.createElement("div");body.className="postbody";body.textContent=p.body;el.append(head,body);if(p.author_id===user.id||profile?.role==="owner"){const b=document.createElement("button");b.className="danger";b.textContent="حذف";b.onclick=()=>deletePost(p.id);el.append(b)}box.append(el)}}
+async function deletePost(id){if(!confirm("هل تريد حذف هذا المنشور؟"))return;const {error}=await sb.from("posts").delete().eq("id",id);if(error)msg("message",error.message,true);else loadPosts()}
+$("saveconfig").onclick=()=>{const u=$("sburl").value.trim(),k=$("sbkey").value.trim();if(!u.startsWith("https://")||!k){msg("message","أدخل رابط Supabase ومفتاح anon الصحيح.",true);return}localStorage.setItem("egg_sb_url",u);localStorage.setItem("egg_sb_key",k);sb=window.supabase.createClient(u,k);$("config").classList.add("hidden");start()};
+$("signinTab").onclick=()=>setMode("signin");$("signupTab").onclick=()=>setMode("signup");
+$("authAction").onclick=async()=>{const email=$("email").value.trim(),password=$("password").value;if(!email||password.length<8){msg("authmsg","أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل.",true);return}let r;if(mode==="signup"){const username=$("newusername").value.trim().toLowerCase(),display=$("newdisplay").value.trim();if(!/^[a-z0-9_]{3,24}$/.test(username)){msg("authmsg","اسم المستخدم: 3–24 حرفاً إنجليزياً أو رقماً أو _.",true);return}r=await sb.auth.signUp({email,password,options:{data:{username,display_name:display||username}}});if(!r.error&&!r.data.session)msg("authmsg","تم إنشاء الحساب. تحقق من بريدك لتأكيده ثم سجّل الدخول.");}else r=await sb.auth.signInWithPassword({email,password});if(r.error)msg("authmsg",r.error.message,true);else if(r.data.session){user=r.data.user;await loadProfile();render()}};
+$("logout").onclick=async()=>{await sb.auth.signOut();user=null;profile=null;render()};
+$("publish").onclick=async()=>{const body=$("posttext").value.trim();if(!body)return;const {error}=await sb.from("posts").insert({author_id:user.id,body});if(error)msg("message",error.message,true);else{$("posttext").value="";loadPosts()}};
+$("feedtab").onclick=()=>{$("feedview").classList.remove("hidden");$("profileview").classList.add("hidden");$("profiletab").classList.add("secondary");$("feedtab").classList.remove("secondary")};
+$("profiletab").onclick=()=>{$("feedview").classList.add("hidden");$("profileview").classList.remove("hidden");$("feedtab").classList.add("secondary");$("profiletab").classList.remove("secondary");$("displayname").value=profile?.display_name||"";$("username").value=profile?.username||""};
+$("saveprofile").onclick=async()=>{const username=$("username").value.trim().toLowerCase(),display_name=$("displayname").value.trim();if(!/^[a-z0-9_]{3,24}$/.test(username)){msg("profilemsg","اسم المستخدم يجب أن يكون 3–24 حرفاً أو رقماً أو _.",true);return}const {data,error}=await sb.from("profiles").update({username,display_name}).eq("id",user.id).select().single();if(error)msg("profilemsg",error.code==="23505"?"اسم المستخدم مستخدم بالفعل. اختر اسماً آخر.":error.message,true);else{profile=data;msg("profilemsg","تم حفظ الملف الشخصي.");render()}};
+window.addEventListener("load",()=>{setMode("signin");if(!window.supabase){msg("message","تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت.",true);return}config()});
+</script></body></html>
